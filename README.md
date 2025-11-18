@@ -59,5 +59,5 @@ Follow these steps to get a copy of the project running on your local machine.
 ### 1. Clone the Repository
 
 ```bash
-git clone 
+git clone https://github.com/hashemm621/green-nest
 cd [PLACEHOLDER: YOUR FOLDER NAME, e.g., GreenNest]
