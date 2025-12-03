@@ -27,7 +27,7 @@ const Slider = () => {
   ];
 
   return (
-    <div className="relative w-full h-[90vh]">
+    <div className="relative w-full h-[70vh]">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={0}
@@ -46,7 +46,7 @@ const Slider = () => {
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
             <div
-              className="relative h-[90vh] bg-cover bg-center flex items-center justify-center"
+              className="relative h-[70vh] bg-cover bg-center flex items-center justify-center"
               style={{ backgroundImage: `url(${slide.image})` }}>
               <div className="absolute inset-0 bg-linear-to-b from-black/40 to-black/20"></div>
 

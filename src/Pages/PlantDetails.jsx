@@ -1,14 +1,16 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useParams, useNavigate } from "react-router";
 import usePlantsData from "../Hooks/usePlantsData";
 import { FaStar } from "react-icons/fa6";
 import SimpleLoading from "./SimpleLoading";
 import { toast } from "react-toastify";
+import { AuthContext } from "../Context/AuthContext";
 
 const PlantDetails = () => {
   const { plantsData, loading, error } = usePlantsData();
   const { id } = useParams();
   const navigate = useNavigate();
+  const {user} = useContext(AuthContext)
 
   if (loading) return <SimpleLoading />;
   if (error)
@@ -33,11 +35,14 @@ const PlantDetails = () => {
   } = selectedPlant;
 
   const BookSubmit = e => {
+    if(!user){
+     return navigate('/login')
+    }
     e.preventDefault();
     const name = e.target.name.value
     const email = e.target.email.value 
 
-    toast.success(`${name},${email}`)
+    toast.success(`${name} Your Booking is Placed in ${email}`)
     e.target.reset()
   };
 

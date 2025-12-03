@@ -21,7 +21,11 @@ const Home = () => {
     <div className="">
       <Slider />
 
-      <MyContainer className="mt-20 flex">
+      <div>
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-[#2f6658] mt-20">
+          Discount Offer !!
+        </h2>
+      <MyContainer className="mt-5 flex">
         <div className="bg-[#2f6658] text-base-100 font-semibold text-2xl btn btn-disabled cursor-text">
           75% off
         </div>
@@ -41,8 +45,13 @@ const Home = () => {
           </Marquee>
         )}
       </MyContainer>
+      </div>
 
-      <MyContainer className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div>
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-[#2f6658] mt-20">
+         Latest Plants
+        </h2>
+        <MyContainer className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {loading ? (
           Array(8)
             .fill(0)
@@ -58,6 +67,7 @@ const Home = () => {
           ))
         )}
       </MyContainer>
+      </div>
       <PlantCareTips/>
 
       <GreenExperts/>

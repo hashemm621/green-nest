@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import MyContainer from "./MyContainer";
 import { Link, NavLink } from "react-router";
 import { FaUserAlt } from "react-icons/fa";
@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 
 const Navbar = () => {
   const { user,userSignOut } = useContext(AuthContext);
-
+const [isScrolled, setIsScrolled] = useState(false);
 
 
 
@@ -18,6 +18,23 @@ const Navbar = () => {
       toast.error(`Sign-out field please try again ${err.code}`)
     })
   }
+
+
+    useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
   const links = (
     <>
       <li>
@@ -27,19 +44,35 @@ const Navbar = () => {
         <NavLink to={"/allPlants"}>Plants</NavLink>
       </li>
       <li>
+        <NavLink to={"/about"}>About Us</NavLink>
+      </li>
+      <li>
+        <NavLink to={"/contact"}>Contact Us</NavLink>
+      </li>
+      
+
+      {/* private links only */}
+        {
+          user && (
+            <li>
         <NavLink to={"/profile"}>My Profile</NavLink>
       </li>
+          )
+        }
+        
     </>
   );
   return (
-    <nav className="bg-[#2f6658] text-base-100 shadow-md">
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${
+        isScrolled ? "bg-[rgba(47,102,88,0.8)] shadow-sm" : "bg-[#2f6658] shadow-md"
+      }`}>
       <MyContainer className="navbar">
         <div className="navbar-start">
           <div className="dropdown">
             <div
               tabIndex={0}
               role="button"
-              className="btn btn-ghost lg:hidden">
+              className="btn btn-ghost lg:hidden text-white">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-5 w-5"
@@ -63,12 +96,12 @@ const Navbar = () => {
           </div>
           <Link
             to={"/"}
-            className=" text-xl">
+            className=" text-xl text-white">
             GreenNest
           </Link>
         </div>
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">{links}</ul>
+          <ul className="menu menu-horizontal px-1 text-white">{links}</ul>
         </div>
         <div className="navbar-end">
           {user ? (

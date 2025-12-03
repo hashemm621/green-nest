@@ -8,6 +8,8 @@ import Register from "../Pages/Register";
 import Profile from "../Pages/Profile";
 import PrivetRoute from "../PrivetRoute/PrivetRoute";
 import PageNotFound from "../Components/PageNotFound";
+import About from "../Pages/About";
+import Contact from "../Pages/Contact";
 
 const router = createBrowserRouter([
   {
@@ -19,13 +21,17 @@ const router = createBrowserRouter([
       { path: "/allPlants", element: <AllPlants /> },
       { path: "/login", element: <Login /> },
       { path: "/register", element: <Register /> },
+      { path: "/about", element: <About/> },
+      { path: "/contact", element: <Contact/> },
       {
-        element: <PrivetRoute></PrivetRoute>,
-        children: [
-          {
             path: "/plantDetails/:id",
             element: <PlantDetails />,
           },
+
+      {
+        element: <PrivetRoute></PrivetRoute>,
+        children: [
+          
           {
             path: "/profile",
             element: <Profile />,

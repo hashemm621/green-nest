@@ -6,21 +6,21 @@ const Footer = () => {
     return (
         <footer className="footer footer-horizontal footer-center bg-[#2f6658] text-base-100 rounded p-10">
   <nav className="grid grid-flow-col gap-4">
-    <Link className="link link-hover">About us</Link>
-    <Link className="link link-hover">Contact</Link>
-    <Link className="link link-hover">Privacy Policy </Link>
+    <Link to={'/about'} className="link link-hover">About us</Link>
+    <Link to={'/contact'} className="link link-hover">Contact us</Link>
+    
   </nav>
   <nav>
     <div className="grid grid-flow-col gap-4 items-center justify-center">
-      <Link>
+      <a>
         <FaInstagram className='text-3xl'/>
-      </Link>
-      <Link>
+      </a>
+      <a href='https://www.facebook.com/hashem.hashem.56829'>
         <FaFacebook className='text-3xl'/>
-      </Link>
-      <Link>
+      </a>
+      <a>
         <FaPinterest className='text-3xl'/>
-      </Link>
+      </a>
       
     </div>
   </nav>
